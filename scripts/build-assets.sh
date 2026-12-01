@@ -14,11 +14,14 @@ for name in xrs mike; do
   done
 done
 
-# Homepage work covers: a half-width companion beside each full master.
+# Homepage work covers: a half-width companion beside each full master. Greek
+# twins (name.el.webp) get theirs as name-<width>.el.webp.
 for master in "$images"/work-editorial/aigistos-portrait.webp "$images"/work-stories/*.webp; do
-  case "$master" in *-[0-9][0-9][0-9].webp|*-[0-9][0-9][0-9][0-9].webp) continue ;; esac
+  case "$master" in *-[0-9][0-9][0-9].webp|*-[0-9][0-9][0-9][0-9].webp|*-[0-9][0-9][0-9].el.webp|*-[0-9][0-9][0-9][0-9].el.webp) continue ;; esac
   width=$(webpinfo "$master" | awk '/Width:/{print int(($2 / 2 + 7) / 8) * 8; exit}')
-  cwebp -quiet -q 80 -m 6 -sharp_yuv -metadata none -resize "$width" 0 "$master" -o "${master%.webp}-$width.webp"
+  base=${master%.webp}; suffix=""
+  case "$master" in *.el.webp) base=${master%.el.webp}; suffix=.el ;; esac
+  cwebp -quiet -q 80 -m 6 -sharp_yuv -metadata none -resize "$width" 0 "$master" -o "$base-$width$suffix.webp"
 done
 
 # Hex Mythica gallery: a 1200px step between the 800px and 1600px sources.

@@ -68,7 +68,7 @@ const applyInline = document => {
     else node.innerHTML = node.getAttribute('data-el');
     node.removeAttribute('data-el');
   });
-  for (const [key, attribute] of [['aria', 'aria-label'], ['alt', 'alt'], ['title', 'title']]) {
+  for (const [key, attribute] of [['aria', 'aria-label'], ['alt', 'alt'], ['title', 'title'], ['src', 'src'], ['srcset', 'srcset']]) {
     document.querySelectorAll(`[data-el-${key}]`).forEach(node => {
       node.setAttribute(attribute, node.getAttribute(`data-el-${key}`));
       node.removeAttribute(`data-el-${key}`);

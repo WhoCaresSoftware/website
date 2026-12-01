@@ -3,6 +3,12 @@ import { codingShowcase } from './coding-showcase.mjs';
 
 const t = (en, el) => ({ en, el });
 const block = (title, body) => ({ title, body });
+const gallery = file => `/assets/images/project-gallery/${file}`;
+// Shots with interface text pass localized: true and ship a Greek twin (<file>.el.webp).
+const shot = (file, width, height, alt, localized = false) => ({
+  src: gallery(`${file}.webp`), small: gallery(`${file}-800.webp`), width, height, alt,
+  ...(localized && { srcEl: gallery(`${file}.el.webp`), smallEl: gallery(`${file}-800.el.webp`) })
+});
 const showcase = slug => ({
   hero: `/assets/images/project-showcase/${slug}-wide.webp`,
   heroSmall: `/assets/images/project-showcase/${slug}-wide-1200.webp`,
@@ -17,12 +23,13 @@ export const projects = [
     kind: t('Worksite ERP', 'ERP για εργοτάξια'),
     hook: t('The everyday detail.\nThe company-wide picture.', 'Η καθημερινή λεπτομέρεια.\nΗ συνολική εικόνα.'),
     summary: t('A tailored ERP connecting operators, worksite teams and the central office. 500+ machines, 15+ worksites, one shared view.', 'Ένα ERP φτιαγμένο για την Aigistos, που συνδέει χειριστές, ομάδες εργοταξίων και κεντρικά γραφεία. 500+ μηχανήματα, 15+ εργοτάξια, μία κοινή εικόνα.'),
-    ...showcase('aigistos'),
+    ...showcase('aigistos'), heroCompactLocalized: true,
     intro: block(t('The information existed.\nSomeone had to go and get it.', 'Η πληροφορία υπήρχε.\nΚάποιος έπρεπε να την κυνηγήσει.'), t('Across 500+ machines and 15+ worksites, Aigistos had no shared view of its fleet. HQ and worksite teams kept up with equipment, fuel and costs through calls and spreadsheets. Every update had to be assembled, every time.', 'Με 500+ μηχανήματα σε 15+ εργοτάξια, η Aigistos δεν είχε κοινή εικόνα του στόλου της. Τα κεντρικά και οι ομάδες των εργοταξίων παρακολουθούσαν εξοπλισμό, καύσιμα και κόστη με τηλεφωνήματα και υπολογιστικά φύλλα. Κάθε ενημέρωση έπρεπε να συγκεντρωθεί, κάθε φορά.')),
     delivery: t('We did all of it: discovery, UX, application development, deployment and data migration, then team onboarding and ongoing support.', 'Τα αναλάβαμε όλα: διερεύνηση αναγκών, σχεδιασμό εμπειρίας χρήστη, ανάπτυξη, εγκατάσταση και μεταφορά δεδομένων, και μετά εκπαίδευση των ομάδων και συνεχή υποστήριξη.'),
     showcaseTitle: t('One entry. A shared picture.', 'Μία καταχώριση. Κοινή εικόνα.'),
     showcaseBody: t('Follow a fuel entry from the operator to the worksite to the central office. Then try putting 100 L in an 80 L tank.', 'Ακολουθήστε μια καταχώριση καυσίμου από τον χειριστή στο εργοτάξιο και από εκεί στα κεντρικά. Μετά δοκιμάστε να βάλετε 100 L σε δεξαμενή 80 L.'),
     aigistos: true,
+    gallery: [shot('aigistos-tablet', 1600, 1200, t('An operator’s rugged tablet flags a 500 L fuel entry against a 410 L tank.', 'Το ανθεκτικό tablet του χειριστή επισημαίνει καταχώριση 500 L σε δεξαμενή 410 L.'), true), shot('aigistos-office', 1600, 1067, t('A worksite administrator reviews flagged entries in the site office.', 'Η διαχειρίστρια του εργοταξίου ελέγχει τις επισημασμένες καταχωρίσεις στο γραφείο του εργοταξίου.'), true)],
     workflow: [
       block(t('At the machine', 'Στο μηχάνημα'), t('The operator records fuel directly. Configurable checks flag what doesn’t add up, like more fuel than the tank can hold.', 'Ο χειριστής καταχωρίζει το καύσιμο απευθείας. Παραμετροποιήσιμοι έλεγχοι επισημαίνουν ό,τι δεν στέκει, όπως περισσότερο καύσιμο από όσο χωράει η δεξαμενή.')),
       block(t('Across the worksite', 'Στο εργοτάξιο'), t('Staff assign machines to worksites. The worksite administrator oversees fuel distribution and use, and reviews what got flagged.', 'Το προσωπικό αντιστοιχίζει τα μηχανήματα στα εργοτάξια. Ο διαχειριστής του εργοταξίου επιβλέπει τη διανομή και την κατανάλωση καυσίμου και ελέγχει ό,τι έχει επισημανθεί.')),
@@ -61,6 +68,7 @@ export const projects = [
     delivery: t('We built a company-hosted gateway that gives those applications one API. Our work covers cloud providers including OpenAI, Anthropic and AWS, as well as self-hosted models.', 'Φτιάξαμε μια πύλη που φιλοξενεί η εταιρεία και δίνει σε αυτές τις εφαρμογές ένα API. Η δουλειά μας καλύπτει παρόχους cloud, όπως OpenAI, Anthropic και AWS, καθώς και μοντέλα σε δικές της υποδομές.'),
     showcaseTitle: t('From the application to the model.', 'Από την εφαρμογή στο μοντέλο.'),
     showcaseBody: t('The gateway sits behind the tools employees use. Applications connect through its API and reach the models they need.', 'Η πύλη βρίσκεται πίσω από τα εργαλεία των εργαζομένων. Οι εφαρμογές συνδέονται μέσω του API της και φτάνουν στα μοντέλα που χρειάζονται.'),
+    gallery: [shot('llm-assist', 1600, 1000, t('An employee’s question through the company assistant: the gateway picks the model and keeps the data in the EU.', 'Μια ερώτηση εργαζομένου στον βοηθό της εταιρείας: η πύλη επιλέγει το μοντέλο και κρατά τα δεδομένα στην ΕΕ.'), true), shot('llm-console', 1600, 1000, t('The gateway console: request volume, model routes and an automatic failover.', 'Η κονσόλα της πύλης: όγκος αιτημάτων, διαδρομές μοντέλων και αυτόματη εναλλαγή.'), true), shot('llm-rack', 1600, 1067, t('A self-hosted model server going into the company’s own rack.', 'Ένας server μοντέλων μπαίνει στο rack της εταιρείας.'))],
     workflow: [
       block(t('Company applications', 'Εταιρικές εφαρμογές'), t('Chatbots, coding agents and image-generation workflows share the gateway.', 'Chatbots, coding agents και ροές δημιουργίας εικόνων μοιράζονται την πύλη.')),
       block(t('Company-hosted gateway', 'Πύλη στην υποδομή της εταιρείας'), t('The company hosts the API layer between its applications and model services. Application interfaces stay separate from this infrastructure.', 'Η εταιρεία φιλοξενεί το API ανάμεσα στις εφαρμογές της και στις υπηρεσίες μοντέλων. Οι διεπαφές των εφαρμογών μένουν ξεχωριστές από αυτή την υποδομή.')),
@@ -73,11 +81,12 @@ export const projects = [
     kind: t('Image & video generation for brand teams', 'Εικόνα και βίντεο για ομάδες branding'),
     hook: t('Different scenes.\nThe same visual identity.', 'Διαφορετικά περιβάλλοντα.\nΗ ίδια οπτική ταυτότητα.'),
     summary: t('A custom multi-user application where brand and marketing teams create images and videos with their own people, products, logos and visual identity.', 'Μια εφαρμογή πολλών χρηστών, όπου ομάδες branding και marketing δημιουργούν εικόνες και βίντεο με τα δικά τους πρόσωπα, προϊόντα, λογότυπα και οπτική ταυτότητα.'),
-    ...showcase('brand-image-pipelines'),
+    ...showcase('brand-image-pipelines'), heroLocalized: true,
     intro: block(t('A new scene.\nWithout another photoshoot.', 'Μια νέα σκηνή.\nΧωρίς νέα φωτογράφιση.'), t('A large organization needed its people and products in different settings, with the brand still recognizable. One recurring use: the same person in a new context, in company colors and logo, without arranging another photoshoot each time.', 'Ένας μεγάλος οργανισμός ήθελε τα πρόσωπα και τα προϊόντα του σε διαφορετικά περιβάλλοντα, με την εταιρική του ταυτότητα αναγνωρίσιμη. Μια επαναλαμβανόμενη χρήση: το ίδιο πρόσωπο σε νέα σκηνή, με τα χρώματα και το λογότυπο της εταιρείας, χωρίς νέα φωτογράφιση κάθε φορά.')),
     delivery: t('We built a multi-user application. Brand and marketing teams log in, work with uploaded company assets and generate images and videos. What they create is saved and can feed later work.', 'Φτιάξαμε μια εφαρμογή πολλών χρηστών. Οι ομάδες branding και marketing συνδέονται, δουλεύουν με το εταιρικό υλικό που έχει ανέβει και δημιουργούν εικόνες και βίντεο. Ό,τι δημιουργούν αποθηκεύεται και μπορεί να τροφοδοτήσει επόμενες δουλειές.'),
     showcaseTitle: t('From company assets to campaign material.', 'Από το εταιρικό υλικό στην καμπάνια.'),
     showcaseBody: t('Start from people, products, logos and brand references. The team sets the scene, then reviews and adjusts the result in the same interface.', 'Η αφετηρία είναι πρόσωπα, προϊόντα, λογότυπα και στοιχεία εταιρικής ταυτότητας. Η ομάδα ορίζει τη σκηνή και μετά ελέγχει και προσαρμόζει το αποτέλεσμα στην ίδια εφαρμογή.'),
+    gallery: [shot('brand-studio', 1600, 1000, t('One campaign, one product, many generated scenes, each approved or rejected.', 'Μία καμπάνια, ένα προϊόν, πολλές σκηνές, η καθεμία εγκεκριμένη ή απορριφθείσα.'), true), shot('brand-wall', 1600, 1067, t('The brand team reviews generated proofs on the wall.', 'Η ομάδα branding ελέγχει τα δοκιμαστικά στον τοίχο.'))],
     workflow: [
       block(t('Use the company’s assets', 'Το υλικό της εταιρείας'), t('Uploaded references decide who or what appears in the scene, alongside the company’s logos, colors and visual identity.', 'Το υλικό αναφοράς καθορίζει ποιος ή τι εμφανίζεται στη σκηνή, μαζί με τα λογότυπα, τα χρώματα και την οπτική ταυτότητα της εταιρείας.')),
       block(t('Create a different setting', 'Ένα διαφορετικό περιβάλλον'), t('Users direct new images and videos around those references. People, products and branding have to stay consistent.', 'Οι χρήστες καθοδηγούν νέες εικόνες και βίντεο γύρω από αυτές τις αναφορές. Πρόσωπα, προϊόντα και εταιρική ταυτότητα πρέπει να μένουν συνεπή.')),
@@ -90,8 +99,9 @@ export const projects = [
     kind: t('AI adoption for engineering teams', 'Υιοθέτηση AI σε ομάδες μηχανικών'),
     hook: t('Code is the easy part.\nThe lifecycle around it isn’t.', 'Ο κώδικας είναι το εύκολο κομμάτι.\nΟ κύκλος γύρω του όχι.'),
     summary: t('Helping an engineering team adopt coding agents: hands-on support, shared skills and harnesses, CI/CD automation and infrastructure setup.', 'Μια ομάδα μηχανικών υιοθετεί coding agents: πρακτική υποστήριξη, κοινά skills και harnesses, αυτοματισμοί CI/CD και διαμόρφωση υποδομών.'),
-    ...showcase('coding-agents'),
+    ...showcase('coding-agents'), heroLocalized: true, heroCompactLocalized: true,
     sdlc: codingShowcase,
+    gallery: [shot('coding-whiteboard', 1600, 1067, t('Planning the workflow: ticket, agent, pull request, review.', 'Σχεδιασμός της ροής: ticket, agent, pull request, έλεγχος.')), shot('coding-standup', 1600, 1067, t('The team’s morning standup.', 'Το πρωινό standup της ομάδας.'))],
     intro: block(t('Handing out licences\nwasn’t the job.', 'Η δουλειά δεν ήταν\nνα μοιράσουμε άδειες.'), t('A company brought us in to help its engineers adopt AI across the software development lifecycle. That meant more than access to a coding assistant. We joined their projects, supported their engineers and helped them build with coding agents: AI tools that work through development tasks.', 'Μια εταιρεία μάς κάλεσε να βοηθήσουμε τους μηχανικούς της να εντάξουν την AI σε όλο τον κύκλο ανάπτυξης λογισμικού. Αυτό σήμαινε κάτι παραπάνω από πρόσβαση σε έναν βοηθό κώδικα. Μπήκαμε στα έργα τους, στηρίξαμε τους μηχανικούς και τους βοηθήσαμε να χτίζουν με coding agents: εργαλεία AI που αναλαμβάνουν εργασίες ανάπτυξης.')),
     delivery: t('We provided shared agent skills, harnesses (the instructions and tools around the agents), CI/CD automation, infrastructure setup and hands-on support.', 'Παραδώσαμε κοινά skills για τους agents, harnesses (τις οδηγίες και τα εργαλεία γύρω τους), αυτοματισμούς CI/CD, διαμόρφωση υποδομών και πρακτική υποστήριξη.'),
     showcaseTitle: t('From the specification to the reviewed change.', 'Από την προδιαγραφή στην ελεγμένη αλλαγή.'),
@@ -113,6 +123,7 @@ export const projects = [
     delivery: t('The work combines role-based AI assistance, company information and an ERP holding expense records. Legal documents go through lawyer review before signing.', 'Η λύση συνδυάζει υποστήριξη AI με διακριτούς ρόλους, εταιρικές πληροφορίες και ένα ERP που τηρεί τα έξοδα. Τα νομικά έγγραφα περνούν από έλεγχο δικηγόρου πριν υπογραφούν.'),
     showcaseTitle: t('Documents to review. Reports to use.', 'Έγγραφα για έλεγχο. Αναφορές για χρήση.'),
     showcaseBody: t('The useful output is a document or report that moves the work forward. Not a chat reply. Legal preparation and accounting support have different inputs and review needs.', 'Το χρήσιμο αποτέλεσμα είναι ένα έγγραφο ή μια αναφορά που προχωρά τη δουλειά. Όχι μια απάντηση σε συνομιλία. Η νομική προετοιμασία και η λογιστική υποστήριξη έχουν διαφορετικά δεδομένα και ανάγκες ελέγχου.'),
+    gallery: [shot('employees-crew', 1600, 1000, t('The studio’s team chat: the legal assistant sends an NDA to the lawyer, the bookkeeper closes October.', 'Η συνομιλία της ομάδας του στούντιο: ο νομικός βοηθός στέλνει ένα NDA στον δικηγόρο, ο λογιστής κλείνει τον Οκτώβριο.'), true), shot('employees-receipts', 1600, 1200, t('A month of studio receipts, the raw input for the bookkeeping.', 'Οι αποδείξεις ενός μήνα στο στούντιο, η πρώτη ύλη για τα λογιστικά.')), shot('employees-counter', 1600, 1200, t('The owner photographs a missing receipt for the bookkeeper.', 'Η ιδιοκτήτρια φωτογραφίζει μια απόδειξη που λείπει για τον λογιστή.'))],
     workflow: [
       block(t('Prepare legal documents', 'Προετοιμασία νομικών εγγράφων'), t('AI roles prepare non-disclosure agreements (NDAs), master service agreements (MSAs) and statements of work (SOWs) for lawyer review.', 'Οι ρόλοι AI προετοιμάζουν συμφωνίες εμπιστευτικότητας (NDA), συμβάσεις-πλαίσιο παροχής υπηρεσιών (MSA) και περιγραφές αντικειμένου εργασιών (SOW) για έλεγχο από δικηγόρο.')),
       block(t('Work from company expenses', 'Με βάση τα εταιρικά έξοδα'), t('An ERP holds the company’s expense records. Accounting assistance uses those records to generate monthly reports for the company’s bookkeeping.', 'Το ERP τηρεί τα έξοδα της εταιρείας. Η λογιστική υποστήριξη χρησιμοποιεί αυτές τις εγγραφές για να παράγει μηνιαίες αναφορές για τα λογιστικά της βιβλία.')),

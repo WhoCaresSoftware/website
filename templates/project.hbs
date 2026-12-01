@@ -46,7 +46,7 @@
       <h1 id="project-title">{{project.name}}</h1>
       <p class="case-hook" data-el="{{project.hook.el}}">{{project.hook.en}}</p>
       <figure class="case-cover">
-        <picture><source media="(max-width: 600px)" srcset="{{project.heroCompactSmall}} 400w, {{project.heroCompact}} 800w" sizes="calc(100vw - 48px)" width="800" height="{{project.heroCompactHeight}}"><img src="{{project.hero}}" srcset="{{project.heroSmall}} 1200w, {{project.hero}} {{project.heroWidth}}w" sizes="(max-width: 1000px) calc(100vw - 80px), (max-width: 1600px) calc(100vw - 358px), 1242px" width="{{project.heroWidth}}" height="{{project.heroHeight}}" alt="" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 600px)" srcset="{{project.heroCompactSmall}} 400w, {{project.heroCompact}} 800w"{{#if project.heroCompactLocalized}} data-el-srcset="{{elAsset project.heroCompactSmall}} 400w, {{elAsset project.heroCompact}} 800w"{{/if}} sizes="calc(100vw - 48px)" width="800" height="{{project.heroCompactHeight}}"><img src="{{project.hero}}" srcset="{{project.heroSmall}} 1200w, {{project.hero}} {{project.heroWidth}}w"{{#if project.heroLocalized}} data-el-src="{{elAsset project.hero}}" data-el-srcset="{{elAsset project.heroSmall}} 1200w, {{elAsset project.hero}} {{project.heroWidth}}w"{{/if}} sizes="(max-width: 1000px) calc(100vw - 80px), (max-width: 1600px) calc(100vw - 358px), 1242px" width="{{project.heroWidth}}" height="{{project.heroHeight}}" alt="" fetchpriority="high"></picture>
       </figure>
       <div class="case-story" id="story">
         <h2 data-el="{{project.intro.title.el}}">{{project.intro.title.en}}</h2>
@@ -86,6 +86,11 @@
         <figure><img decoding="async" src="/assets/images/project-showcase/hex-props.webp" srcset="/assets/images/project-showcase/hex-props-800.webp 800w, /assets/images/project-showcase/hex-props-1200.webp 1200w, /assets/images/project-showcase/hex-props.webp 1600w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 78vw, (max-width: 1600px) calc(78vw - 193px), 1056px" width="1600" height="878" loading="lazy" alt="Hex Mythica prop studies including enchanted books, a preserved professor and an alchemist’s table." data-el-alt="Σχέδια αντικειμένων του Hex Mythica: μαγεμένα βιβλία, ένας διατηρημένος καθηγητής και το τραπέζι ενός αλχημιστή."><figcaption><span data-el="Αντικείμενα και λεπτομέρειες του κόσμου · ">Props &amp; world details · </span><a href="https://www.artstation.com/artwork/9EoxER">Tanya Podolskaia / ArtStation</a></figcaption></figure>
       </div>
       <div class="case-film"><button class="case-button" id="load-film" type="button" aria-expanded="false" aria-controls="development-film" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 5 11 7-11 7Z"/></svg><span data-el="Δείτε την πορεία ανάπτυξης">Watch the development journey</span></button><div id="development-film" hidden></div><a class="case-text-link" href="https://www.youtube.com/watch?v=r5dA7W-qCfE" data-el="Δείτε το βίντεο στο YouTube">Watch on YouTube</a></div>
+      {{/if}}
+      {{#if project.gallery}}
+      <div class="case-game-gallery case-photo-gallery">
+        {{#each project.gallery}}<figure><img decoding="async" loading="lazy" src="{{src}}" srcset="{{small}} 800w, {{src}} 1600w"{{#if srcEl}} data-el-src="{{srcEl}}" data-el-srcset="{{smallEl}} 800w, {{srcEl}} 1600w"{{/if}} sizes="(max-width: 1000px) 92vw, (max-width: 1600px) calc(92vw - 230px), 1242px" width="{{width}}" height="{{height}}" alt="{{alt.en}}" data-el-alt="{{alt.el}}"><figcaption data-el="{{alt.el}}">{{alt.en}}</figcaption></figure>{{/each}}
+      </div>
       {{/if}}
       {{#if project.sdlc}}
       {{> coding-showcase project}}

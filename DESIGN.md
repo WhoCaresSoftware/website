@@ -95,12 +95,17 @@ offer → services → work → approach → founders → contact.
   prevent premature arrowheads and disconnected fragments. Visible ink remains
   undashed and non-scaling throughout. Mask IDs are unique per illustration
   instance. Reduced motion shows the completed drawing without thread animation.
-- Work uses the editorial collage covers in the desktop grid, mobile folder and
-  standalone project pages. Teal overprints, warm monochrome photography and amber routes
-  unite frame-specific project portraits; the existing Aigistos cover remains
-  the visual benchmark.
-  Brand Image Pipelines shows one source product becoming many campaign contexts;
-   Engineering and business-operations covers retain distinct workflow stories. Native picture
+- Work covers are photoreal images in one shared grade: natural light, documentary
+  framing, mild grain, slightly lifted warm blacks. No teal overprints, amber
+  threads or graphic overlays inside images. Each project keeps its own subject and
+  palette; Hex Mythica keeps its original credited artwork. Aigistos (a fuel nozzle
+  at the worksite) is the benchmark: one real place and one readable moment.
+  Software projects show an invented product screen, never a client's. The screens
+  are bilingual HTML renders composited onto a device in a photo, or shown full
+  bleed as a cropped app screenshot (no outer ground, shadow or card radius).
+  Prefer one large, readable message over a dense dashboard: a cover must say what
+  the project does at phone-folder size. Any image with interface text ships a
+  Greek twin, `<name>.el.webp`, selected by `document.documentElement.lang`. Native picture
   sources select compact, panoramic, tall and landscape companions in
   `public/assets/work-art.js`; folder images use the default covers, while project
   pages select their own responsive companions.
@@ -152,9 +157,15 @@ offer → services → work → approach → founders → contact.
 - Project-page heroes have their own full-frame panoramic (2000 × 667) and square
   phone compositions, with 1200px/2000px and 400px/800px responsive WebP sources.
   Preserve the complete artwork instead of cropping portrait covers into a fixed
-  stage height. Homepage grid/folder covers remain unchanged. Software-oriented
-   artwork puts the product workflow in view. Conceptual illustrations must not
-   be presented as actual client screenshots. Preserve artwork attribution.
+  stage height. Heroes are either a place only, or a scene with the product
+  on a screen; heroes with screen text set `heroLocalized` (wide) or
+  `heroCompactLocalized` (phone square) in `scripts/projects.mjs`. Projects other
+  than Hex Mythica carry a `gallery` of two to four 1600px images with 800px
+  companions; shots with interface text pass `localized`. Localized images carry
+  `data-el-src`/`data-el-srcset`; Vite hashes them through
+  `html.additionalAssetSources` and `scripts/greek-pages.mjs` swaps them in on
+  Greek pages. Product screens are invented and must not be presented as actual
+  client screenshots. Preserve artwork attribution.
 - Aigistos uses a synthetic HTML interface study, never client screenshots or
   records. Its interactive
   80 L fuel-capacity check is local-only, submits nothing and saves no entries;
@@ -167,8 +178,8 @@ offer → services → work → approach → founders → contact.
   WhoCaresGames remains the development attribution, separate from visual-art
   authorship. Its privacy-enhanced YouTube embed loads only
   on explicit activation; a native YouTube link remains available. Other project
-  showcases use explanatory SVG workflows from `scripts/project-diagrams.mjs`
-  rather than client architecture or interfaces.
+  showcases pair their photo gallery with explanatory SVG workflows from
+  `scripts/project-diagrams.mjs` rather than client architecture.
 - The engineering workflow showcase uses a dedicated bilingual HTML walkthrough: seven connected
   lifecycle stages, an original customer-discount approval brief paired with four
   supporting system components, and supporting workflows. The example uses
@@ -196,7 +207,10 @@ offer → services → work → approach → founders → contact.
   a stored choice always wins, and Greek pages never redirect.
 - Language uses EN / ΕΛ links to the same page in the other language, the current
   one marked `aria-current="page"`; appearance uses a localized sun/moon button.
-  No manual reset control. Without JavaScript, both languages, native links and
+  Switching language keeps the reader's place: the nearest section with an id and
+  the progress through it, restored once on the other page. Links created by
+  scripts (`public/assets/project-links.js`) prefix `/el` on Greek pages, because
+  the build only rewrites links in the HTML. No manual reset control. Without JavaScript, both languages, native links and
   system-aware CSS remain complete.
 - Keep visible focus, underlined text links, readable contrast, wrapping text and
   usable touch targets. Dialogs close with Escape and restore trigger focus.

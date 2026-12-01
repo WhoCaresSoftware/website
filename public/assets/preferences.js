@@ -38,10 +38,47 @@
   document.addEventListener('DOMContentLoaded', () => {
     // Each language has its own static page; the build writes the Greek copy.
     // Remember an explicit choice so the first-visit redirect never overrides it.
+    // The other language is a full page load, so keep the reader's place: the
+    // smallest element with an id under the top of the viewport, and how far
+    // into it they were. Greek runs longer, so a pixel offset would drift.
     const languageControl = document.getElementById('language');
     languageControl.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => save('language', link.hreflang));
+      link.addEventListener('click', () => {
+        save('language', link.hreflang);
+        if (link.hreflang === root.lang) return;
+        const anchor = [...document.querySelectorAll('main [id], body')]
+          .map(element => ({ element, box: element.getBoundingClientRect() }))
+          .filter(({ box }) => box.height > 0 && box.top <= 0 && box.bottom > 0)
+          .sort((a, b) => a.box.height - b.box.height)[0];
+        if (!anchor || window.scrollY < 1) return;
+        try {
+          sessionStorage.setItem('wcs-language-place', JSON.stringify({
+            to: new URL(link.href, location.href).pathname,
+            id: anchor.element.id,
+            progress: -anchor.box.top / anchor.box.height
+          }));
+        } catch { /* The new page opens at the top. */ }
+      });
     });
+    let place = null;
+    try {
+      place = JSON.parse(sessionStorage.getItem('wcs-language-place'));
+      sessionStorage.removeItem('wcs-language-place');
+    } catch { /* Nothing to restore. */ }
+    if (place?.to === location.pathname && !location.hash) {
+      const restore = () => {
+        const element = place.id ? document.getElementById(place.id) : document.body;
+        if (!element) return;
+        const box = element.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + box.top + box.height * place.progress, behavior: 'instant' });
+      };
+      requestAnimationFrame(restore);
+      // Fonts and images can still move the layout; settle once more after load,
+      // unless the reader has already started scrolling.
+      let moved = false;
+      ['wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+      window.addEventListener('load', () => { if (!moved) restore(); }, { once: true });
+    }
     const themeControl = document.getElementById('theme');
     updateControls = () => {
       const el = root.lang === 'el';

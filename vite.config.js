@@ -20,6 +20,12 @@ const browsers = ['chrome117', 'edge117', 'firefox121', 'safari16.2', 'ios16.2']
 export default defineConfig(({ command }) => ({
   root: 'public',
   publicDir: '../static',
+  // Greek twins of images with interface text: bundle and hash them like src/srcset,
+  // so greek-pages.mjs can swap them in.
+  html: { additionalAssetSources: {
+    img: { srcAttributes: ['data-el-src'], srcsetAttributes: ['data-el-srcset'] },
+    source: { srcsetAttributes: ['data-el-srcset'] }
+  } },
   // CSS variables cannot be used in media conditions. Expand named conditions
   // from the same table used by JavaScript, in development and production.
   css: { postcss: { plugins: [{
@@ -38,6 +44,8 @@ export default defineConfig(({ command }) => ({
       brandAsset: (name, options) => command === 'serve'
       ? `/@fs/${asset(name)}`
       : relative(resolve('public', options.data.root.project ? `work/${options.data.root.project.slug}` : ''), asset(name)),
+      // Greek twin of an image with interface text: name.webp -> name.el.webp.
+      elAsset: path => path.replace(/\.webp$/, '.el.webp'),
       // English is the source document; greek-pages.mjs rewrites both for /el/.
       headMeta: options => headMeta('en', options.data.root.project),
       languageHref: (lang, options) => sitePath(lang, options.data.root.project?.slug),

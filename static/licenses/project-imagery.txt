@@ -1,0 +1,17 @@
+Who Cares Software — project imagery
+
+Except for Hex Mythica (see hex-mythica-artwork.txt), the photographs on the
+homepage work covers, project heroes and project galleries are generated images,
+made for this website and graded in one shared look. They show no real people,
+clients or client sites.
+
+The product screens in those images (Relay, Kyma Assist, Atelier, Forge, Crew and
+the Aigistos tablet and desktop) are invented interfaces, designed and rendered
+by Who Cares Software to illustrate each project. They are not client screens,
+and every name, company, number and document in them is fictional, including
+Kyma Studio, Typografeio Ermis, Aegean Hotels and Henderson.
+
+Images with interface text ship in English and Greek (name.webp, name.el.webp).
+
+Paths: public/assets/images/work-editorial/, work-stories/, project-gallery/ and
+project-showcase/ (except the hex-* and hex-mythica-* files).
